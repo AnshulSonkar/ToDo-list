@@ -120,17 +120,143 @@
 // }
 
 // export default App
-import React from 'react'
-import Todo from './Todo'
+// import React from 'react'
+// import Todo from './Todo'
+
+// function App() {
+//   return (
+// <div>
+      
+//       <Todo/>
+   
+//     </div>
+//   )
+// }
+
+// export default App
+
+
+
+
+// import React, { useContext } from "react";
+// import ThemeProvider, { ThemeContext } from "./ThemeContext";
+// import Box from "./Box";
+// import "./App.css";
+
+// function Content() {
+//   const { toggleTheme } = useContext(ThemeContext);
+
+//   return (
+//     <>
+//       <button onClick={toggleTheme}>
+//         Change Theme
+//       </button>
+
+//       <Box />
+//     </>
+//   );
+// }
+
+// function App() {
+//   return (
+//     <ThemeProvider>
+//       <Content />
+//     </ThemeProvider>
+//   );
+// }
+
+// export default App; 
+
+
+// import ThemeProvider from "./ThemeContext";
+// import ThemeBoxes from "./ThemeBoxes";
+// import "./App.css";
+
+// function App() {
+//   return (
+//     <ThemeProvider>
+//       <ThemeBoxes />
+//     </ThemeProvider>
+//   );
+// }
+
+// export default App; 
+
+
+// import { useContext } from "react";
+// import { ThemeProvider, ThemeContext } from "./ThemeContext";
+// import Toolbar from "./Toolbar";
+// import "./App.css";
+
+// function Content() {
+//   const { theme } = useContext(ThemeContext);
+
+//   return (
+//     <div className={theme}>
+//       <h1>useContext Demo</h1>
+
+//       <p>
+//         Click the Bottom button → Whole theme will change to app
+//         Without passing props .
+//       </p>
+
+//       <Toolbar />
+//     </div>
+//   );
+// }
+
+// function App() {
+//   return (
+//     <ThemeProvider>
+//       <Content />
+//     </ThemeProvider>
+//   );
+// }
+
+// export default App; 
+
+
+
+
+import React, { useMemo } from 'react';
+import useCounter from './useCounter';
 
 function App() {
-  return (
-<div>
-      
-      <Todo/>
-   
-    </div>
+  // Note: This assumes useCounter returns an object. 
+  let { count, inc, dec, reset } = useCounter(0);
+
+  function Child(){
+    return(console.log("child")
   )
+  }
+  let M=useMemo(()=>{
+    return(
+      console.log("mmm")
+    )
+
+  })
+
+  // let total = useMemo(()=>{
+  //   let res=0;
+  //   for(let i=0;i<1000;i++){
+  //     res+=i;
+
+  //   }return res
+
+  // },[])
+
+  return (
+    <div>
+      <h3>{count}</h3>
+      {/* <h1>{total}</h1> */}
+      {/* Swapped the functions to match the correct button text */}
+      <button onClick={dec}>--</button>
+      <button onClick={inc}>++</button>
+      <button onClick={reset}>reset</button>
+      <Child/>
+    </div>
+
+  );
 }
 
-export default App
+export default App;
